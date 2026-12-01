@@ -2,7 +2,7 @@
 ; 4bit_full_adder.asm
 ;
 ; Created: 8.01.2025 22:40:10
-; Author : efevarol
+; Author : efebedelcigil
 ;
 
 .INCLUDE "M16DEF.INC"
