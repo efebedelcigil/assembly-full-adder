@@ -1,6 +1,6 @@
 # 4-Bit Full Adder Using ATmega16
 
-![Project Overview](images/adder_logic_gates.png)
+![Full adder at gate level and the 4-bit ripple-carry chain](images/full_adder_gates.png)
 
 This project implements a **4-bit Full Adder** using the **ATmega16 microcontroller**. It computes the sum and carry-out for two 4-bit binary inputs along with a carry-in signal. The results are displayed using LEDs connected to the microcontroller. The circuit was built and tested in **Proteus simulation only**; it was not built on hardware.
 
@@ -95,8 +95,8 @@ This project implements a **4-bit Full Adder** using the **ATmega16 microcontrol
 ### Flowchart
 ![Flowchart](images/flowchart.jpg)
 
-### Pinout Diagram
-![Pinout](images/pinout.png)
+### Pinout
+See the pin configuration on page 2 of the [ATmega16 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/doc2466.pdf). The LEDs read left to right as D1 = Cout (PC4), D2 to D5 = S3 to S0 (PC3 to PC0).
 
 ---
 
