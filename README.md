@@ -2,7 +2,7 @@
 
 ![Project Overview](images/adder_logic_gates.png)
 
-This project implements a **4-bit Full Adder** using the **ATmega16 microcontroller**. It computes the sum and carry-out for two 4-bit binary inputs along with a carry-in signal. The results are displayed using LEDs connected to the microcontroller.
+This project implements a **4-bit Full Adder** using the **ATmega16 microcontroller**. It computes the sum and carry-out for two 4-bit binary inputs along with a carry-in signal. The results are displayed using LEDs connected to the microcontroller. The circuit was built and tested in **Proteus simulation only**; it was not built on hardware.
 
 ---
 
@@ -10,10 +10,10 @@ This project implements a **4-bit Full Adder** using the **ATmega16 microcontrol
 - **4-bit Binary Addition**:
   - Adds two 4-bit numbers (A and B) with a carry-in (Cin).
   - Outputs the Sum and Carry-out (Cout) on LEDs.
-- **Dynamic Input Handling**:
-  - Reads inputs directly from PORTA, PORTB, and PINB.
+- **Input Handling**:
+  - Reads A from PINA (PA0–PA3), B from PINB (PB0–PB3) and Cin from bit 5 of PINB (PB5).
 - **Assembly Language Implementation**:
-  - Efficient and optimized for microcontroller use.
+  - 30 instructions (60 bytes of flash), a simple polling loop with no interrupts or timers.
 
 ---
 
@@ -30,8 +30,8 @@ This project implements a **4-bit Full Adder** using the **ATmega16 microcontrol
 
 ## 🛠️ Requirements
 
-### Hardware:
-- **ATmega16 Microcontroller** //1MHz internal clock used here
+### Hardware (simulated in Proteus; for a physical build you would need):
+- **ATmega16 Microcontroller** //1MHz clock used here
 - LEDs (5) with 330 Ω resistors
 - Push buttons (for binary inputs)
 - Breadboard and jumper wires
@@ -46,15 +46,15 @@ This project implements a **4-bit Full Adder** using the **ATmega16 microcontrol
 ## 🚀 Setup Instructions
 
 1. **Assemble the Circuit**:
-   - Connect inputs (A, B, and Cin) to **PORTA**, **PORTB**, and **PINB**, respectively.
-   - Connect outputs (Sum and Carry) to **PORTC**, where LEDs are attached.
+   - Connect A to **PA0–PA3**, B to **PB0–PB3** and Cin to **PB5**.
+   - Connect the LEDs to **PC0–PC4**: PC0–PC3 show the sum, PC4 the carry-out.
    - Use pull-down resistors with input buttons for stable signals.
 
 2. **Load the Assembly Code**:
-   - Open `4bit_full_adder.asm` in AVR Studio.
+   - Open `main.asm` in AVR Studio.
    - Compile the file to generate the `.hex` file.
 
-3. **Program the Microcontroller**:
+3. **Program the Microcontroller** (optional, for a hardware build):
    - Use a suitable programmer (e.g., USBasp) to flash the `.hex` file to the ATmega16.
 
 4. **Run the Simulation**:
@@ -66,19 +66,22 @@ This project implements a **4-bit Full Adder** using the **ATmega16 microcontrol
 ## ⚙️ How It Works
 
 1. **Initialization**:
-   - Input ports (PORTA and PORTB) are configured as inputs.
+   - PORTA and PORTB are configured as inputs (DDRA = DDRB = 0, internal pull-ups off).
    - Output port (PORTC) is configured to drive LEDs.
 
 2. **Input Handling**:
-   - Binary values for A and B are read from PORTA and PORTB.
-   - Cin is derived from the 5th bit of PINB (via `SBRC` and `SBRS` instructions).
+   - Binary values for A and B are read from PINA and PINB.
+   - Cin is taken from bit 5 of PINB (PB5) with the `SBRC` and `SBRS` instructions.
 
 3. **Calculation**:
    - A, B, and Cin are added using the `ADD` instruction.
-   - Carry-out is detected using bitwise operations.
+   - The carry-out is bit 4 of the sum (the largest result is 15 + 15 + 1 = 31); it is checked with `AND 0x10`.
 
 4. **Output Display**:
-   - Sum and Carry-out values are written to PORTC, lighting up the corresponding LEDs.
+   - The sum is written to PORTC: PC0–PC3 show the sum and PC4 the carry-out.
+
+5. **Known limitation**:
+   - A and B are not masked to 4 bits (no `ANDI 0x0F`), so PB5 (Cin) is also added into B and lights PC5. The result on PC0–PC4 is still correct. The `CARRY` register is computed but not used, since PC4 already shows the carry.
 
 ---
 
